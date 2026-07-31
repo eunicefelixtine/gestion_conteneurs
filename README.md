@@ -1,14 +1,14 @@
-# 🐳 Dockmon
+# Dockmon
 
 **Dockmon** est un outil en ligne de commande (CLI) permettant de lister et de nettoyer rapidement des conteneurs Docker sur une machine locale.
 
-## 🛠️ Technologies utilisées
+## Technologies utilisées
 
 - **Go (Golang)** - Langage principal de l'application
 - **Docker** - Runtime de conteneurisation inspecté par l'outil
 - **Bibliothèque standard Go** - Aucun paquet tiers externe
 
-## 🚀 Utilisation
+## Utilisation
 
 ### Prérequis
 
