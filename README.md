@@ -8,7 +8,7 @@
 - **Docker** - Runtime de conteneurisation inspecté par l'outil
 - **Bibliothèque standard Go** - Aucun paquet tiers externe
 
-## ⚙️ Fonctionnement
+## Fonctionnement
 
 ### Architecture
 
@@ -46,7 +46,7 @@ Ce mode exécute la commande `docker container prune -f`, qui supprime **tous le
 - Si la commande Docker échoue (par exemple si le service Docker n'est pas lancé), une erreur est affichée et le programme se termine avec un code de sortie non nul.
 - En mode liste, un message d'aide invite l'utilisateur à vérifier que le service Docker est bien démarré.
 
-## 🚀 Utilisation
+## Utilisation
 
 ### Prérequis
 
