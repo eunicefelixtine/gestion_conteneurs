@@ -57,14 +57,50 @@ func nettoyerConteneurs() error {
 	return nil
 }
 
+func arreterConteneurs() error {
+	fmt.Println("Arrêt de tous les conteneurs en cours...")
+
+	cmd := exec.Command("docker", "ps", "-q")
+	output, err := cmd.Output()
+	if err != nil {
+		return fmt.Errorf("erreur lors de la récupération des conteneurs: %w", err)
+	}
+
+	ids := strings.Fields(string(output))
+	if len(ids) == 0 {
+		fmt.Println("Aucun conteneur en cours d'exécution.")
+		return nil
+	}
+
+	args := append([]string{"stop"}, ids...)
+	cmd = exec.Command("docker", args...)
+	output, err = cmd.Output()
+	if err != nil {
+		return fmt.Errorf("erreur lors de l'arrêt des conteneurs: %w", err)
+	}
+
+	fmt.Println(string(output))
+	return nil
+}
+
 func main() {
-	if len(os.Args) > 1 && os.Args[1] == "clean" {
-		err := nettoyerConteneurs()
-		if err != nil {
-			fmt.Println("Erreur:", err)
-			os.Exit(1)
+	if len(os.Args) > 1 {
+		switch os.Args[1] {
+		case "clean":
+			err := nettoyerConteneurs()
+			if err != nil {
+				fmt.Println("Erreur:", err)
+				os.Exit(1)
+			}
+			return
+		case "stop":
+			err := arreterConteneurs()
+			if err != nil {
+				fmt.Println("Erreur:", err)
+				os.Exit(1)
+			}
+			return
 		}
-		return
 	}
 
 	conteneurs, err := listerConteneurs()
